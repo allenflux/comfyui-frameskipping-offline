@@ -1,4 +1,4 @@
-# ComfyUI-FrameSkipping · 接线图册
+# FrameSkipping · 接线图册
 
 [返回节点索引](../README.md#catalog)
 
@@ -18,15 +18,7 @@
 
 工作流标识 `FrameSelector`　·　菜单 `baicai`
 
-```mermaid
-flowchart LR
-    N["Frame Selector"]
-    A["start_frame · INT<br/>end_frame · INT<br/>images · IMAGE<br/>addition_value · INT"] -->|必填| N
-    N -->|输出| Z["selected_images · IMAGE<br/>num_frames · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Frame Selector · 接线图](art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -43,15 +35,7 @@ flowchart LR
 
 工作流标识 `MaskSelector`　·　菜单 `baicai`
 
-```mermaid
-flowchart LR
-    N["Mask Selector"]
-    A["masks · MASK<br/>start_frame · INT<br/>end_frame · INT<br/>addition_value · INT"] -->|必填| N
-    N -->|输出| Z["MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Mask Selector · 接线图](art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -67,15 +51,7 @@ flowchart LR
 
 工作流标识 `IntOperationsNode`　·　菜单 `baicai/Operations`
 
-```mermaid
-flowchart LR
-    N["Int Operations"]
-    A["num1 · INT<br/>num2 · INT<br/>operation · COMBO"] -->|必填| N
-    N -->|输出| Z["result · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Int Operations · 接线图](art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -92,15 +68,7 @@ flowchart LR
 
 工作流标识 `MaskFrameSkipping`　·　菜单 `baicai/mask`
 
-```mermaid
-flowchart LR
-    N["Mask Frame Skipping"]
-    A["masks · MASK<br/>skip_count · INT"] -->|必填| N
-    N -->|输出| Z["MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Mask Frame Skipping · 接线图](art/node-004.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -114,15 +82,7 @@ flowchart LR
 
 工作流标识 `MaskGenerator`　·　菜单 `baicai/mask`
 
-```mermaid
-flowchart LR
-    N["Mask Generator"]
-    A["num_masks · INT<br/>mask_height · INT<br/>mask_width · INT<br/>mask_color · COMBO"] -->|必填| N
-    N -->|输出| Z["MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Mask Generator · 接线图](art/node-005.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -138,15 +98,7 @@ flowchart LR
 
 工作流标识 `FrameSkipping`　·　菜单 `baicai/picture`
 
-```mermaid
-flowchart LR
-    N["Frame Skipping"]
-    A["images · IMAGE<br/>skip_initial_frames · INT"] -->|必填| N
-    N -->|输出| Z["skipped_images · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Frame Skipping · 接线图](art/node-006.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -160,15 +112,7 @@ flowchart LR
 
 工作流标识 `FrameTruncating`　·　菜单 `baicai/picture`
 
-```mermaid
-flowchart LR
-    N["Frame Truncating"]
-    A["images · IMAGE<br/>keep_frames · INT"] -->|必填| N
-    N -->|输出| Z["truncated_images · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Frame Truncating · 接线图](art/node-007.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
