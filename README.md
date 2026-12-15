@@ -1,50 +1,72 @@
-<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="FrameSkipping · 同步截取视频帧与对应的蒙版序列"></h1>
+# FrameSkipping
 
-<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a>　<a href="https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/035-select-frames.json"><img src="docs-cn/art/example.svg" alt="示例工作流" width="144"></a></p>
+简体中文 · [English](README.en.md)
 
-从图像和蒙版序列中选帧、跳帧或截取片段。先取少量代表帧试跑工作流，再将相同的帧选择规则用于对应蒙版，便于检查画面是否对齐。
+## 简介
 
-## 使用示例
+从图像和蒙版序列中选帧、跳帧或截取片段。
 
-![载入画面与蒙版 → 指定起止帧 → 分别截取相同区间 → 逐帧检查对齐](docs-cn/art/workflow.svg)
+**主要功能**
+
+- 按起止帧选取图像和蒙版序列
+- 支持跳过开头指定数量的帧
+- 单独输出选中图像的帧数
+
+<a name="catalog"></a>
+
+[查看全部 7 个节点及接线图](docs-cn/nodes.md)
+
+## 示例
+
+<details>
+<summary>同步截取画面与蒙版</summary>
+
+让图像与蒙版使用相同的起止帧，分别截取一小段连续画面。逐帧预览边缘是否对齐，确认选帧规则后再处理完整序列。
+
+相关节点　[Frame Selector](docs-cn/ports-01.md#node-1) · [Mask Selector](docs-cn/ports-01.md#node-2)
+
+![同步截取画面与蒙版](docs-cn/art/workflow.svg)
+
+![Frame Selector 接线图](docs-cn/art/node-001.svg)
+
+</details>
+
+<details>
+<summary>按区间选帧</summary>
+
+从 `4` 帧图像中选取索引区间 `[1, 3)`，预览选中帧数。
+
+示例节点　[Frame Selector](docs-cn/ports-01.md#node-1)
+
+![按区间选帧](docs-cn/art/node-001.svg)
+
+</details>
+
+## ComfyUI 工作流
+
+[按区间选帧 · API JSON](https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/035-select-frames.json)
+
+预览文本应包含 `2`。
 
 <a name="install"></a>
 
-## 安装与定位
+## 安装
 
-接口参考版本 **1.0.7**　·　**7** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
-
-配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash
 comfy node install comfyui-frameskipping-offline@1.0.7 --mode local --no-deps --exit-on-fail
 ```
 
-重启 ComfyUI 后，在画布上双击并搜索 **Frame Selector**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+`--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后，双击画布搜索 `Frame Selector`。
 
-<a name="catalog"></a>
+参考环境为 Linux x86_64、Python 3.12 和 ComfyUI 0.48.1。
 
-## 节点索引
+---
 
-点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
-
-| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
-|:---|:---|---:|:---|
-| [Frame Selector](docs-cn/ports-01.md#node-1) | `FrameSelector` | 4 / 0 | `IMAGE` · `INT` |
-| [Mask Selector](docs-cn/ports-01.md#node-2) | `MaskSelector` | 4 / 0 | `MASK` |
-| [Int Operations](docs-cn/ports-01.md#node-3) | `IntOperationsNode` | 3 / 0 | `INT` |
-| [Mask Frame Skipping](docs-cn/ports-01.md#node-4) | `MaskFrameSkipping` | 2 / 0 | `MASK` |
-| [Mask Generator](docs-cn/ports-01.md#node-5) | `MaskGenerator` | 4 / 0 | `MASK` |
-| [Frame Skipping](docs-cn/ports-01.md#node-6) | `FrameSkipping` | 2 / 0 | `IMAGE` |
-| [Frame Truncating](docs-cn/ports-01.md#node-7) | `FrameTruncating` | 2 / 0 | `IMAGE` |
-
-## 参考资料
-
-[打包说明](PACKAGING.md)　 / 　[许可协议](LICENSE)　 / 　[原版说明](#original)
+[打包说明](PACKAGING.md) · [许可协议](LICENSE)
 
 <a name="original"></a>
-
-## 原版说明
 
 <details>
 <summary>展开查看原有文档、来源与版本说明</summary>
